@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularity at the edges and facets &ndash; The Klartag–Kolesnikov Ricci bound</title>
+<link rel="stylesheet" href="assets/note.css">
+<link rel="stylesheet" href="assets/wiki.css">
+<script src="assets/site.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/wiki.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<h1 id="regularity">Regularity at the edges and facets</h1>
+<p>Let \(K_0\) be the bipyramid <a href="index.html#eq-bipyramid">(4)</a>, let \(\psi\) and \(H\) be as in <a href="index.html#eq-potential">(1)</a> and <a href="index.html#eq-metric">(2)</a> for \(K=K_0\), and let \(\tau\) be as in <a href="bipyramid.html#eq-tau">(9)</a>.</p>
+<div class="callout callout-lemma" id="lemma-faces"><div class="callout-title">Lemma 13</div>
+<p>The function \(\tau\) extends smoothly from \(\operatorname{int}K_0\) to the open edges and open facets of \(K_0\). At each point of an open edge or facet \(E\),
+<span id="eq-face"></span><span class="math">\[
+	\tau n=0\ \text{ if }n\perp E,\qquad e\cdot\tau e&gt;0\ \text{ if }e\ne0\text{ is tangent to }E.\tag{19}
+\]</span></p>
+</div>
+<details class="proof" open><summary>Proof.</summary>
+<p>The facets of \(K_0\) lie in the planes \(\{n\cdot x=1\}\), where \(n\) is one of the primitive integral vectors
+<span id="eq-normals"></span><span class="math">\[
+	(-1,\pm1,\pm1)\qquad\text{and}\qquad(2,0,\pm1).\tag{20}
+\]</span>
+So \(K_0\) is the anticanonical polytope of a toric Fano variety \(X\) with log terminal singularities, and \(\psi\) defines a weak Kähler–Einstein metric with bounded potential on \(X\).<sup class="fn"><a href="#fn-weak-metric" id="fnref-weak-metric">1</a></sup> Let \(E\) be an open edge or facet, and let \(k\in\{1,2\}\) be its codimension. The cone spanned by the normals of the facets that contain \(E\) is simplicial, so \(X\) has at most quotient singularities along the torus orbit of \(E\). Hence the metric is a smooth orbifold metric there.<sup class="fn"><a href="#fn-orbifold" id="fnref-orbifold">2</a></sup></p>
+<p>Let \(\CC^k\times(\CC^*)^{3-k}\) be the smooth toric cover of the chart of \(X\) at this orbit. Let \(\varrho_1,\dots,\varrho_k\) be the squared moduli of the first \(k\) coordinates, and let \(\omega\in\RR^{3-k}\) be the logarithms of the squared moduli of the others. Then \((\log\varrho_1,\dots,\log\varrho_k,\omega)\) are linear coordinates of \(y\). In the dual linear coordinates of \(x\), and after a translation, \(E\) lies in \(\{x_1=\dots=x_k=0\}\).</p>
+<p>Up to an affine function, \(\psi\) is the potential of a smooth metric on the cover that is invariant under rotations of the coordinates. Hence \(\psi=\chi(\varrho,\omega)\) with \(\chi\) smooth up to \(\varrho=0\). Since the metric is positive definite, \(\partial_{\varrho_i}\chi&gt;0\) and \(D^2_\omega\chi\) is positive definite at \(\varrho=0\). In these coordinates,
+<span id="eq-face-map"></span><span class="math">\[
+	x=\nabla\psi=\big(\varrho_1\partial_{\varrho_1}\chi,\dots,\varrho_k\partial_{\varrho_k}\chi,\nabla_\omega\chi\big).\tag{21}
+\]</span>
+At \(\varrho=0\), the differential of this map in \((\varrho,\omega)\) is invertible. So \((\varrho,\omega)\), and with it \(\tau\), is a smooth function of \(x\) up to \(\varrho=0\), where the only nonzero block of \(\tau\) is \(D^2_\omega\chi\). This proves <a href="#eq-face">(19)</a> at the points \(x\) in the image of \(\{\varrho=0\}\).</p>
+<p>It remains to show that this image is all of \(E\). The difference between \(\psi\) and the support function \(y\mapsto\max_{x\in K_0}x\cdot y\) is bounded.<sup class="fn"><a href="#fn-support-function" id="fnref-support-function">3</a></sup> Letting \(\varrho\to0\), we see that the difference between \(\chi(0,\cdot)\) and the support function of \(E\) is bounded. Since \(\chi(0,\cdot)\) is smooth and strictly convex, \(\nabla_\omega\chi(0,\cdot)\) maps \(\RR^{3-k}\) onto the relative interior of \(E\). \(\square\)</p>
+</details>
+<div class="callout callout-remark" id="remark-singular"><div class="callout-title">Remark 14</div>
+<p>The variety \(X\) is singular along the orbit of the edge \(\{u=t,\,v=0\}\): the normals \((-1,1,1)\) and \((-1,1,-1)\) of the two adjacent facets span a sublattice of index two in the integral points of their plane, which contains \((-1,1,0)\).</p>
+</div>
+<section class="footnotes"><ol>
+<li id="fn-weak-metric">R. J. Berman and B. Berndtsson, <i>Real Monge–Ampère equations and Kähler–Ricci solitons on toric log Fano varieties</i>, Ann. Fac. Sci. Toulouse Math. (6) 22 (2013), no. 4, 649–711, <a href="https://arxiv.org/abs/1207.6128v1">arXiv:1207.6128v1</a>, Theorems 1.1 and 1.2, Section 3.8 and equation (3.11). <a href="#fnref-weak-metric" class="fnback">↩</a></li>
+<li id="fn-orbifold">C. Li and G. Tian, <i>Orbifold regularity of weak Kähler–Einstein metrics</i>, in: Advances in Complex Geometry, Contemp. Math. 735, Amer. Math. Soc., 2019, 169–178, <a href="https://arxiv.org/abs/1505.01925v1">arXiv:1505.01925v1</a>, Theorem 1. <a href="#fnref-orbifold" class="fnback">↩</a></li>
+<li id="fn-support-function">R. J. Berman and B. Berndtsson, <i>Real Monge–Ampère equations and Kähler–Ricci solitons on toric log Fano varieties</i>, Ann. Fac. Sci. Toulouse Math. (6) 22 (2013), no. 4, 649–711, <a href="https://arxiv.org/abs/1207.6128v1">arXiv:1207.6128v1</a>, Theorem 1.1. <a href="#fnref-support-function" class="fnback">↩</a></li>
+</ol></section>
+</body>
+</html>

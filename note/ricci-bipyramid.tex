@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[A counterexample to the Klartag--Kolesnikov Ricci bound]{A five-vertex counterexample to the Klartag--Kolesnikov Ricci bound}
+\author{Rotem Assouline}
+\date{December 28, 2026}
+
+\subjclass[2020]{Primary 35J96; Secondary 52A20, 53C25}
+\keywords{Moment measures, Hessian metrics, Ricci curvature, convex bodies}
+
+\begin{document}
+
+\begin{abstract}
+Klartag and Kolesnikov conjectured that the Hessian metric $H$ associated with the uniform measure on a
+convex body in $\R^d$ satisfies $\Ric_H\le\frac{d-1}{4(d+1)}H$, and proved this for $d=2$. We show that
+the conjecture fails for every $d\ge3$: for $d=3$ on a triangular bipyramid, and for $d\ge4$ on iterated
+pyramids over it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K\subset\R^d$ be a convex body with centroid zero, and let $\psi$ be the convex function with
+\[
+ H=D^2\psi,\qquad \det H=|K|e^{-\psi},\qquad \nabla\psi(\R^d)=\operatorname{int}K,
+ \qquad \nabla\psi(0)=0 .
+\]
+It exists and is unique \cite[Theorem~1.1]{BB}, and $\nabla\psi$ sends $e^{-\psi}dy$ to the uniform
+probability on $K$. Klartag and Kolesnikov conjectured \cite[Conjecture~1.1]{KK} that $\Ric_H\le\frac{d-1}{4(d+1)}H$, and proved
+this for $d=2$.
+
+\begin{theorem}\label{thm:main}
+Let $K=\{(t-1,u,v): |u|+|v|\le t,\ 2t+|v|\le 3\}\subset\R^3$. Then
+\[
+ \sup\frac{\Ric_H(e_1,e_1)}{H_{11}}\ge\frac5{36}>\frac18 .
+\]
+For every $d\ge4$, on the $(d-3)$-fold iterated pyramid over $K$, the ratio
+$\Ric_H(b,b)/H(b,b)$ is unbounded above for some $b\in\R^d$.
+\end{theorem}
+
+The body $K$ is a triangular bipyramid with vertices $(-1,0,0)$, $(\frac12,\pm\frac32,0)$ and
+$(0,0,\pm1)$ (Figure~\ref{fig:K}). The plane $v=0$ cuts it into tetrahedra with centroids $(0,0,\pm\frac14)$, so its
+centroid is zero.
+
+\begin{figure}[ht]
+\centering
+% Coordinates are (x_1,u,v), projected orthogonally; v points up.
+\begin{tikzpicture}[x={(-2.015cm,0.282cm)},y={(-1.108cm,-0.512cm)},z={(0.000cm,2.224cm)},line join=round,font=\small]
+  \coordinate (P) at (-1,0,0);
+  \coordinate (Qp) at (.5,1.5,0);
+  \coordinate (Qm) at (.5,-1.5,0);
+  \coordinate (Np) at (0,0,1);
+  \coordinate (Nm) at (0,0,-1);
+  % section x_1=t-1 with t=.55
+  \coordinate (Ap) at (-.45,.55,0);
+  \coordinate (Bp) at (-.45,0,.55);
+  \coordinate (Am) at (-.45,-.55,0);
+  \coordinate (Bm) at (-.45,0,-.55);
+  \draw[densely dashed,gray] (Qm)--(P) (Qm)--(Np) (Qm)--(Nm) (Qm)--(Qp);
+  \fill[gray!40,opacity=.7] (Ap)--(Bp)--(Am)--(Bm)--cycle;
+  \draw[densely dashed] (Bp)--(Am)--(Bm);
+  \draw (Bp)--(Ap)--(Bm);
+  \draw (P)--(Np)--(Qp)--(Nm)--cycle;
+  \draw[line width=1.4pt] (P)--(Qp);
+  \fill (Ap) circle[radius=1.8pt];
+  \node[right] at (P) {$(-1,0,0)$};
+  \node[left] at (Qp) {$(\frac12,\frac32,0)$};
+  \draw[very thin] (Qm)--++(.75cm,1.2cm) node[right,inner sep=2pt] {$(\frac12,-\frac32,0)$};
+  \node[above] at (Np) {$(0,0,1)$};
+  \node[below] at (Nm) {$(0,0,-1)$};
+  \node[below left] at (Ap) {$z=(1,0)$};
+  \node[below right] at (Bm) {$x_1=t-1$};
+\end{tikzpicture}
+\caption{The bipyramid $K$ and its section $\{x_1=t-1\}$, whose points are $(t-1,tz)$. In the proof by
+contradiction, \eqref{eq:lower} gives $h/t\ge a(\frac32-t)$ on the thick edge, where $z=(1,0)$. For small $t$ this exceeds
+the average $\frac13-\frac t4$ of $h/t$ over the section by a fixed amount.}
+\label{fig:K}
+\end{figure}
+
+\section{The bipyramid}
+Write $x=\nabla\psi(y)$, $\tau(x)=H(y)$, $A=\tau:D_x^2$ and $h_b=b\cdot\tau b$.
+
+\begin{lemma}\label{lem:tau}
+For every body and every vector $b$,
+\begin{equation}\label{eq:ricci}
+ Ah_b+h_b=4\Ric_H(b,b).
+\end{equation}
+The function $\tau$ extends smoothly to the open edges and open facets of the bipyramid $K$, where
+\begin{equation}\label{eq:face}
+ \tau n=0\ \text{ for normal vectors }n,\qquad e\cdot\tau e>0\ \text{ for tangent vectors }e\ne0 .
+\end{equation}
+\end{lemma}
+
+We prove the lemma in Section~\ref{sec:proof}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $d=3$]
+Let $h=h_{e_1}$, and suppose that the supremum is less than $5/36$. By \eqref{eq:ricci}, $Ah\le-2ah$ for some
+$a>2/9$. Let $F=h+a(t^2-3u/2)$. Since $At^2=2h$, we have $AF\le0$. For $\delta>0$ we have
+$A(F-\delta|x|^2)<0$ in $\operatorname{int}K$ and, by \eqref{eq:face}, on each open edge and facet, where $A$
+involves only tangential derivatives. So $F-\delta|x|^2$ has no minimum there, and a minimizing
+sequence accumulates only at vertices. There $h\ge0$ and $t^2\ge3u/2$. Letting $\delta\to0$, we get $F\ge0$:
+\begin{equation}\label{eq:lower}
+ h\ge a(3u/2-t^2).
+\end{equation}
+
+For $0<t<1$ put $x=(t-1,tz)$ and $r=h(x)/t$, and let $\E$ be the average over
+$|z_1|+|z_2|\le1$. For smooth $\varphi$, integration by parts against $e^{-\psi}dy$ gives
+\[
+ \int_K h\,\varphi'(x_1)\,dx=\int_K x_1\varphi(x_1)\,dx .
+\]
+Let $\varphi$ approach the indicator of $\{x_1\le t-1\}$. Since $\{x_1=s-1\}$ has area $2s^2$ for $s\le1$,
+\[
+ t^2\,\E h=\int_0^t(1-s)s^2\,ds,\qquad\text{hence}\qquad \E r=\frac13-\frac t4 .
+\]
+By \eqref{eq:lower}, $r\ge a(3z_1/2-t)$. Since $3a/2>1/3$, on a fixed neighborhood of $z=(1,0)$ and for all small $t$,
+$r$ exceeds $1/3$ by a fixed amount. Hence there is $\eta>0$ such that, for all small $t$,
+\begin{equation}\label{eq:excess}
+ \E\frac1r=6-9\,\E r+\E\frac{(1-3r)^2}r\ge3+\eta .
+\end{equation}
+
+Let $Y=\nabla\psi^*=(\nabla\psi)^{-1}$ and $g(t,z)=Y(x)\cdot(1,z)$. Since $DY=\tau^{-1}$, the
+Cauchy--Schwarz inequality gives
+\[
+ g_t=(1,z)\cdot\tau^{-1}(1,z)\ge\frac1h=\frac1{tr} .
+\]
+For $0\le\beta<1$ we have $-\beta e_1\in\operatorname{int}K=\nabla\psi(\R^3)$. So the strictly convex
+function $\psi(y)+\beta y_1$ attains its minimum and grows at least linearly, and
+\begin{equation}\label{eq:finite}
+ \int_K e^{-\beta Y_1}dx=|K|\int_{\R^3}e^{-\psi(y)-\beta y_1}dy<\infty .
+\end{equation}
+The case $\beta=0$ gives $Y\in L^1(K)$, so $\E|g(t_0,z)|<\infty$ for some $t_0$ such that \eqref{eq:excess} holds for
+$t\le t_0$. By uniqueness $\psi^*$ is even in $(u,v)$, and it is convex, so $Y\cdot(0,z)\ge0$.
+Integrating $g_t$ from $t$ to $t_0$, we obtain
+\[
+ \E Y_1\le\E g(t,z)\le(3+\eta)\log t+C\qquad(t<t_0).
+\]
+Let $3/(3+\eta)<\beta<1$. By Jensen's inequality on the sections, for some $c>0$,
+\[
+ \int_K e^{-\beta Y_1}dx\ge c\int_0^{t_0}t^{2-\beta(3+\eta)}dt=\infty ,
+\]
+which contradicts \eqref{eq:finite}.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:tau}}\label{sec:proof}
+\begin{proof}[Proof of \eqref{eq:ricci}]
+Since $\Div_x\tau=\nabla_y\log\det H=-x$, the operator $A-x\cdot\nabla_x$ is $H^{-1}:D_y^2$ in the
+variable $y$. Differentiating $\log\det H$ twice in the direction $b$, we obtain
+\[
+ Ah_b+h_b=\tr\big((H^{-1}\partial_bH)^2\big)+D^3\psi(b,b,H^{-1}x)=4\Ric_H(b,b)
+\]
+by \cite[formula (4)]{KK}, which is \eqref{eq:ricci}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:face}]
+The facets of $K$ lie in the planes $n\cdot x=1$ with the primitive integral normals $(-1,\pm1,\pm1)$
+and $(2,0,\pm1)$. So $K$ is the anticanonical polytope of a toric $\mathbb Q$-Fano threefold, on which
+$\psi$ defines a weak K\"ahler--Einstein metric with bounded potential \cite[Theorems~1.1 and~1.2 and
+(3.11)]{BB}. An edge or facet has codimension $k\le2$, so its dual cone is simplicial and its orbit lies in
+the quotient locus. There the metric is orbifold smooth \cite[Theorem~1]{LT}.
+
+Let $\mathbb C^k\times(\mathbb C^*)^{3-k}$ be the smooth toric cover of the orbit chart. Let
+$\varrho_1,\dots,\varrho_k$ be the squared moduli of the vanishing coordinates, and $\omega\in\R^{3-k}$ the
+logarithmic coordinates of the others. Then $(\log\varrho,\omega)$ are linear coordinates in $y$. In the
+dual coordinates, after a translation, the face spans $\{x_1=\dots=x_k=0\}$. Up to an affine function,
+$\psi$ is smooth and rotation invariant on the cover, so $\psi=\chi(\varrho,\omega)$ with $\chi$ smooth
+up to $\varrho=0$. Since the metric is positive, $\chi_{\varrho_i}>0$ and $\chi_{\omega\omega}>0$ at
+$\varrho=0$. Hence $x=(\varrho_i\chi_{\varrho_i},\chi_\omega)$ has invertible Jacobian in
+$(\varrho,\omega)$ there, and $\tau$ extends smoothly as a function of $x$. At $\varrho=0$ only its block
+$\chi_{\omega\omega}$ is nonzero, which gives \eqref{eq:face}.
+
+By \cite[Theorem~1.1]{BB}, $\psi$ differs from the support function of $K$ by a bounded amount. Letting
+$\varrho\to0$, we obtain the same for $\chi(0,\cdot)$ and the support function of the face. So
+$\chi_\omega(0,\cdot)$ covers its relative interior, and every point of the open face is reached.
+\end{proof}
+
+\section{Pyramids}
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $d\ge4$]
+Let $K\subset\R^d$ have centroid zero, and put $m=d+1$ and $M=d+2$. The pyramid
+$\{(m-Ms,Msx/m):x\in K,\ 0\le s\le1\}$ in $\R^{d+1}$ has centroid zero and, up to translation and a constant, the potential
+$M\log(e^{y_0}+e^{\psi(y)/m})-y_0$. Indeed, with $s=e^{\psi(y)/m}/(e^{y_0}+e^{\psi(y)/m})$ and
+$x=\nabla\psi(y)$, its gradient is $(m-Ms,Msx/m)$ and its density is proportional to
+$s^de^{-\psi(y)}ds\,dy$. For $b\in\R^d$ and $x_b=x\cdot b$, the quantities $h_b$ and $A$ of the pyramid are
+\[
+ \widetilde h_b=\frac{Ms}m\,h_b+\frac{Ms(1-s)}{m^2}\,x_b^2,\qquad
+ \widetilde A=\frac{s(1-s)}M\,\partial_s^2+\frac m{Ms}A .
+\]
+By \eqref{eq:ricci}, and since $Ax_b^2=2h_b$, the excess $4\Ric(b,b)-\frac dM\widetilde h_b$ of the pyramid is
+\[
+ \widetilde A\Big(\widetilde h_b+\frac{Ms^2x_b^2}{m^2}\Big)=A\Big(h_b+\frac{x_b^2}m\Big)
+ =4\Ric_H(b,b)-\frac{d-1}{d+1}\,h_b .
+\]
+Where the right side is positive, it stays fixed while $\widetilde h_b\to0$ as $s\to0$. So the supremum for
+the pyramid is infinite, and the construction can be iterated.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BB}
+R.~J. Berman and B.~Berndtsson,
+\emph{Real {M}onge--{A}mp\`ere equations and {K}\"ahler--{R}icci solitons on toric log {F}ano varieties},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{22} (2013), no.~4, 649--711.
+\href{https://arxiv.org/abs/1207.6128}{arXiv:1207.6128}.
+
+\bibitem{KK}
+B.~Klartag and A.~V. Kolesnikov,
+\emph{Extremal {K}\"ahler--{E}instein metric for two-dimensional convex bodies},
+J. Geom. Anal. (2018), \href{https://doi.org/10.1007/s12220-018-0077-4}{doi:10.1007/s12220-018-0077-4}.
+\href{https://arxiv.org/abs/1710.04618}{arXiv:1710.04618}.
+
+\bibitem{LT}
+C.~Li and G.~Tian,
+\emph{Orbifold regularity of weak {K}\"ahler--{E}instein metrics},
+in: Advances in Complex Geometry, Contemp. Math., vol.~735, Amer. Math. Soc., Providence, RI, 2019, pp.~169--178.
+\href{https://arxiv.org/abs/1505.01925}{arXiv:1505.01925}.
+
+\end{thebibliography}
+
+\end{document}

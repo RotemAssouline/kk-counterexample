@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+editor/vendor/
+*.tmp
+.DS_Store
+scratch/
