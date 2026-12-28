@@ -2,7 +2,7 @@
 
 A small wiki with the counterexample, its proof, background and interactive figures. It is made from `math-wiki-template`.
 
-To read it, open `index.html` in a browser. The previews of references to other pages need a server: run
+Read it at <https://rotemassouline.github.io/kk-counterexample/>, or open `index.html` in a browser. The previews of references to other pages need a server: run
 `python3 -m http.server` in this folder and open <http://localhost:8000>. Formulas need an internet connection.
 
 | | |
@@ -18,3 +18,8 @@ To read it, open `index.html` in a browser. The previews of references to other 
 
 The browser editor of the template is not in this repository yet. To add it, copy `edit.py`, `edit.bat`, `editor/` and
 `style/STYLE.md` from the template folder into this one.
+
+## License
+
+The text is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the code under the MIT license; see
+[LICENSE](LICENSE).
