@@ -15,9 +15,7 @@
 </head>
 <body>
 <h1 id="counterexample">A counterexample to the Klartag–Kolesnikov Ricci bound</h1>
-<p>Rotem Assouline. The same proof as a note: <a href="note/ricci-bipyramid.pdf">PDF</a>.</p>
-<details class="sec" open><summary><h3 id="the-conjecture">The conjecture</h3></summary>
-<p>Let \(K\subset\RR^d\) be a convex body with centroid zero. There is a unique smooth convex function \(\psi:\RR^d\to\RR\) with<sup class="fn"><a href="#fn-existence" id="fnref-existence">1</a></sup>
+<p>Let \(K\subset\RR^d\) be a convex body with barycenter at the origin. There is a unique smooth convex function \(\psi:\RR^d\to\RR\) with<sup class="fn"><a href="#fn-existence" id="fnref-existence">1</a></sup>
 <span id="eq-potential"></span><span class="math">\[
 	\det D^2\psi=|K|e^{-\psi},\qquad\nabla\psi(\RR^d)=\operatorname{int}K,\qquad\nabla\psi(0)=0.\tag{1}
 \]</span>
@@ -27,37 +25,28 @@ The matrix
 \]</span>
 is positive definite, so \(H\) is a Riemannian metric on \(\RR^d\). We denote its Ricci tensor by \(\Ric_H\).</p>
 <div class="callout callout-conjecture" id="conjecture-kk"><div class="callout-title">Conjecture 1 (Klartag–Kolesnikov)</div>
-<p>For every convex body \(K\subset\RR^d\) with centroid zero,<sup class="fn"><a href="#fn-conjecture" id="fnref-conjecture">2</a></sup>
+<p>For every convex body \(K\subset\RR^d\) with barycenter at the origin,<sup class="fn"><a href="#fn-conjecture" id="fnref-conjecture">2</a></sup>
 <span id="eq-conjecture"></span><span class="math">\[
 	\Ric_H\le\frac{d-1}{4(d+1)}\,H.\tag{3}
 \]</span></p>
 </div>
-<p>Klartag and Kolesnikov proved the conjecture for \(d=2\).<sup class="fn"><a href="#fn-plane" id="fnref-plane">3</a></sup> Simplices satisfy <a href="#eq-conjecture">(3)</a> with equality in every dimension, see <a href="background.html#proposition-simplex">Proposition 5</a>.</p>
-</details>
-<details class="sec" open><summary><h3 id="the-counterexample">The counterexample</h3></summary>
+<p>Simplices satisfy <a href="#eq-conjecture">(3)</a> with equality in every dimension, see <a href="background.html#proposition-simplex">Proposition 4</a>.</p>
+<p>Klartag and Kolesnikov proved <a href="#conjecture-kk">Conjecture 1</a> for \(d=2\).<sup class="fn"><a href="#fn-plane" id="fnref-plane">3</a></sup> We present a counterexample for every \(d \ge 3\).</p>
 <p>Let
 <span id="eq-bipyramid"></span><span class="math">\[
-	K_0:=\big\{(t-1,u,v)\in\RR^3\,:\,|u|+|v|\le t,\ 2t+|v|\le3\big\}.\tag{4}
+	K:=\big\{(t-1,u,v)\in\RR^3\,:\,|u|+|v|\le t,\ 2t+|v|\le3\big\}\tag{4}
 \]</span>
-This is a triangular bipyramid with vertices \((-1,0,0)\), \((\tfrac12,\pm\tfrac32,0)\) and \((0,0,\pm1)\). The plane \(\{v=0\}\) cuts it into two tetrahedra of equal volume with centroids \((0,0,\pm\tfrac14)\), so its centroid is zero.</p>
-<details class="fig" id="fig-bipyramid" open><summary><b>Figure 1</b> The bipyramid \(K_0\) and its section \(\{x_1=t-1\}\). Drag to rotate. The thick edge is \(\{u=t,\,v=0\}\).</summary>
+be the polytope with vertices \((-1,0,0)\), \((\tfrac12,\pm\tfrac32,0)\) and \((0,0,\pm1)\). The plane \(\{v=0\}\) cuts \(K\) into two tetrahedra of equal volume with barycenters \((0,0,\pm\tfrac14)\), so \(K\) has its barycenter at the origin.</p>
+<details class="fig" id="fig-bipyramid" open><summary><b>Figure 1</b> The body \(K\) and its section \(\{x_1=t-1\}\). Drag to rotate. The thick edge is \(\{u=t,\,v=0\}\).</summary>
 <div class="figure interactive" id="applet-bipyramid"></div>
 </details>
-<div class="callout callout-theorem" id="theorem-bipyramid"><div class="callout-title">Theorem 2 (Dimension three)</div>
-<p>Let \(K=K_0\). Then
+<div class="callout callout-theorem" id="theorem-bipyramid"><div class="callout-title">Theorem 2</div>
+<p>If \(K\) is as in <a href="#eq-bipyramid">(4)</a>. Then
 <span id="eq-main"></span><span class="math">\[
-	\sup_{\RR^3}\frac{\Ric_H(e_1,e_1)}{H_{11}}\ge\frac5{36}>\frac18.\tag{5}
+	\sup_{\RR^3}\frac{\Ric_H(e_1,e_1)}{H_{11}}\ge\frac5{36}&gt;\frac18.\tag{5}
 \]</span></p>
 </div>
-<p>Since \(\frac{d-1}{4(d+1)}=\frac18\) for \(d=3\), <a href="#conjecture-kk">Conjecture 1</a> fails for \(d=3\). The proof is in <a href="bipyramid.html">the page on the bipyramid</a>.</p>
-<div class="callout callout-theorem" id="theorem-pyramids"><div class="callout-title">Theorem 3 (Higher dimensions)</div>
-<p>Let \(d\ge4\), and let \(K\subset\RR^d\) be the \((d-3)\)-fold iterated pyramid over \(K_0\), as in <a href="pyramids.html#eq-pyramid">(22)</a>. Then there is \(b\in\RR^d\) such that
-<span class="math">\[
-	\sup_{\RR^d}\frac{\Ric_H(b,b)}{H(b,b)}=\infty.
-\]</span></p>
-</div>
-<p>The proof is in <a href="pyramids.html">the page on pyramids</a>.</p>
-</details>
+<p>Using <a href="#theorem-bipyramid">Theorem 2</a>, one can construct higher dimensional counterexamples; see <a href="pyramids.html">Higher dimensions</a>.</p>
 <section class="footnotes"><ol>
 <li id="fn-existence">R. J. Berman and B. Berndtsson, <i>Real Monge–Ampère equations and Kähler–Ricci solitons on toric log Fano varieties</i>, Ann. Fac. Sci. Toulouse Math. (6) 22 (2013), no. 4, 649–711, <a href="https://arxiv.org/abs/1207.6128v1">arXiv:1207.6128v1</a>, Theorem 1.1 with \(g=1\). <a href="#fnref-existence" class="fnback">↩</a></li>
 <li id="fn-conjecture">B. Klartag and A. V. Kolesnikov, <i>Extremal Kähler–Einstein metric for two-dimensional convex bodies</i>, J. Geom. Anal. (2018), <a href="https://doi.org/10.1007/s12220-018-0077-4">doi:10.1007/s12220-018-0077-4</a>, <a href="https://arxiv.org/abs/1710.04618v1">arXiv:1710.04618v1</a>, Conjecture 1.1. <a href="#fnref-conjecture" class="fnback">↩</a></li>

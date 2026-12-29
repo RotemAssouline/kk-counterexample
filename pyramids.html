@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pyramids &ndash; The Klartag–Kolesnikov Ricci bound</title>
+<title>Higher dimensions &ndash; The Klartag–Kolesnikov Ricci bound</title>
 <link rel="stylesheet" href="assets/note.css">
 <link rel="stylesheet" href="assets/wiki.css">
 <script src="assets/site.js"></script>
@@ -12,60 +12,63 @@
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
-<h1 id="pyramids">Pyramids</h1>
-<p>Let \(K\subset\RR^d\) be a convex body with centroid zero, let \(\psi\), \(H\), \(\tau\), \(A\) and \(h_b\) be as in <a href="index.html#eq-potential">(1)</a>, <a href="index.html#eq-metric">(2)</a> and <a href="bipyramid.html#eq-tau">(9)</a>, and let \(m:=d+1\) and \(M:=d+2\). The pyramid over \(K\) is
-<span id="eq-pyramid"></span><span class="math">\[
-	\widetilde K:=\big\{\big(m-Ms,\tfrac{Ms}mx\big)\,:\,x\in K,\ 0\le s\le1\big\}\subset\RR^{d+1}.\tag{22}
+<h1 id="pyramids">Higher dimensions</h1>
+<p>Let \(K\subset\RR^d\) be a convex body with centroid zero, let \(\psi\) and \(H\) be as in <a href="index.html#eq-potential">(1)</a> and <a href="index.html#eq-metric">(2)</a>, and regard \(H\) and \(\Ric_H\) as functions of \(x=\nabla\psi(y)\in\operatorname{int}K\). Let
+<span class="math">\[
+	A:=\sum_{i,j}H_{ij}\,\partial_{x_i}\partial_{x_j},
 \]</span>
-The corresponding objects for \(\widetilde K\) are denoted by \(\widetilde\psi\), \(\widetilde H\), \(\widetilde\tau\), \(\widetilde A\) and \(\widetilde h_b\). We write \(x_b:=x\cdot b\), and identify \(b\in\RR^d\) with \((0,b)\in\RR^{d+1}\).</p>
-<div class="callout callout-lemma" id="lemma-pyramid-potential"><div class="callout-title">Lemma 15</div>
+and let \(m:=d+1\) and \(M:=d+2\). The pyramid over \(K\) is
+<span id="eq-pyramid"></span><span class="math">\[
+	\widetilde K:=\big\{\big(m-Ms,\tfrac{Ms}mx\big)\,:\,x\in K,\ 0\le s\le1\big\}\subset\RR^{d+1}.\tag{21}
+\]</span>
+The corresponding objects for \(\widetilde K\) are denoted by \(\widetilde\psi\), \(\widetilde H\) and \(\widetilde A\). We identify \(\RR^d\) with \(\{0\}\times\RR^d\subset\RR^{d+1}\).</p>
+<div class="callout callout-lemma" id="lemma-pyramid-potential"><div class="callout-title">Lemma 14</div>
 <p>The centroid of \(\widetilde K\) is zero. Up to a translation and an additive constant,
 <span id="eq-pyramid-potential"></span><span class="math">\[
-	\widetilde\psi(y_0,y)=M\log\big(e^{y_0}+e^{\psi(y)/m}\big)-y_0.\tag{23}
+	\widetilde\psi(y_0,y)=M\log\big(e^{y_0}+e^{\psi(y)/m}\big)-y_0.\tag{22}
 \]</span>
-In the coordinates \((s,x)\) of <a href="#eq-pyramid">(22)</a>, for \(b\in\RR^d\),
+In the coordinates \((s,x)\) of <a href="#eq-pyramid">(21)</a>,
 <span id="eq-pyramid-operator"></span><span class="math">\[
-	\widetilde h_b=\frac{Ms}m\,h_b+\frac{Ms(1-s)}{m^2}\,x_b^2\qquad\text{and}\qquad\widetilde A=\frac{s(1-s)}M\,\partial_s^2+\frac m{Ms}\,A.\tag{24}
+	\widetilde H|_{\RR^d}=\frac{Ms}m\,H+\frac{Ms(1-s)}{m^2}\,x\otimes x\qquad\text{and}\qquad\widetilde A=\frac{s(1-s)}M\,\partial_s^2+\frac m{Ms}\,A.\tag{23}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
 <p>In the coordinates \((s,x)\), the Lebesgue measure on \(\widetilde K\) is a multiple of \(s^d\,ds\,dx\). The average of \(s\) with respect to \(s^d\,ds\) is \(\frac mM\), so the centroid is zero.</p>
-<p>Let \(\widetilde\psi\) be the function in <a href="#eq-pyramid-potential">(23)</a>, and let \(x=\nabla\psi(y)\) and \(s=e^{\psi(y)/m}/(e^{y_0}+e^{\psi(y)/m})\). Then \(\nabla\widetilde\psi(y_0,y)=(m-Ms,\frac{Ms}mx)\). For fixed \(y\) we have \(dy_0=-\frac{ds}{s(1-s)}\), and
+<p>Let \(\widetilde\psi\) be the function in <a href="#eq-pyramid-potential">(22)</a>, and let \(x=\nabla\psi(y)\) and \(s=e^{\psi(y)/m}/(e^{y_0}+e^{\psi(y)/m})\). Then \(\nabla\widetilde\psi(y_0,y)=(m-Ms,\frac{Ms}mx)\). For fixed \(y\) we have \(dy_0=-\frac{ds}{s(1-s)}\), and
 <span class="math">\[
 	e^{-\widetilde\psi}=\frac{e^{y_0}}{(e^{y_0}+e^{\psi/m})^M}=(1-s)\,s^me^{-\psi}.
 \]</span>
-So \(\nabla\widetilde\psi\) pushes \(e^{-\widetilde\psi}dy_0\,dy\) forward to a multiple of \(s^d\,ds\,dx\), that is, to a multiple of the Lebesgue measure on \(\widetilde K\). This proves <a href="#eq-pyramid-potential">(23)</a> by uniqueness.</p>
-<p>Since \(\partial_{y_0}s=-s(1-s)\) and \(\partial_bs=s(1-s)\frac{x_b}m\), differentiating \(\nabla\widetilde\psi\) gives
+So \(\nabla\widetilde\psi\) pushes \(e^{-\widetilde\psi}dy_0\,dy\) forward to a multiple of \(s^d\,ds\,dx\), that is, to a multiple of the Lebesgue measure on \(\widetilde K\). This proves <a href="#eq-pyramid-potential">(22)</a> by uniqueness.</p>
+<p>Since \(\partial_{y_0}s=-s(1-s)\) and \(\nabla_ys=\frac{s(1-s)}m\,x\), differentiating \(\nabla\widetilde\psi\) gives
 <span class="math">\[
-	\widetilde\tau_{00}=Ms(1-s),\qquad\widetilde\tau_{0b}=-\frac{Ms(1-s)}m\,x_b,\qquad\widetilde\tau_{bb}=\frac{Ms}m\,h_b+\frac{Ms(1-s)}{m^2}\,x_b^2=\widetilde h_b.
+	\widetilde H=\begin{pmatrix}Ms(1-s)&-\frac{Ms(1-s)}m\,x^\top\\[4pt]-\frac{Ms(1-s)}m\,x&\frac{Ms}m\,H+\frac{Ms(1-s)}{m^2}\,x\otimes x\end{pmatrix}.
 \]</span>
-Equivalently, \(\widetilde\tau=\frac{s(1-s)}M\,w\otimes w+\frac{Ms}m(0\oplus\tau)\) with \(w=(-M,\frac Mmx)\). The point \((m-Ms,\frac{Ms}mx)\) is affine in \(s\) with derivative \(w\) for fixed \(x\), and linear in \(x\) with factor \(\frac{Ms}m\) for fixed \(s\), so the two terms of \(\widetilde\tau\) give the two terms of \(\widetilde A\). \(\square\)</p>
+Equivalently, \(\widetilde H=\frac{s(1-s)}M\,w\otimes w+\frac{Ms}m(0\oplus H)\) with \(w=(-M,\frac Mmx)\). The point \((m-Ms,\frac{Ms}mx)\) is affine in \(s\) with derivative \(w\) for fixed \(x\), and linear in \(x\) with factor \(\frac{Ms}m\) for fixed \(s\), so the two terms of \(\widetilde H\) give the two terms of \(\widetilde A\). \(\square\)</p>
 </details>
-<div class="callout callout-proposition" id="proposition-excess"><div class="callout-title">Proposition 16</div>
-<p>For every \(b\in\RR^d\), at the points of <a href="#eq-pyramid">(22)</a> with \(0&lt;s&lt;1\) and \(x\in\operatorname{int}K\),
+<div class="callout callout-proposition" id="proposition-excess"><div class="callout-title">Proposition 15</div>
+<p>At the points of <a href="#eq-pyramid">(21)</a> with \(0&lt;s&lt;1\) and \(x\in\operatorname{int}K\), the restrictions of the bilinear forms to \(\RR^d\) satisfy
 <span id="eq-excess"></span><span class="math">\[
-	4\Ric_{\widetilde H}(b,b)-\frac d{d+2}\,\widetilde h_b=4\Ric_H(b,b)-\frac{d-1}{d+1}\,h_b.\tag{25}
+	4\Ric_{\widetilde H}-\frac d{d+2}\,\widetilde H=4\Ric_H-\frac{d-1}{d+1}\,H.\tag{24}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
-<p>By <a href="bipyramid.html#eq-ricci">(10)</a>, and since \(Ax_b^2=2h_b\), the right-hand side is
+<p>All bilinear forms in this proof are restricted to \(\RR^d\). By <a href="bipyramid.html#eq-ricci">(9)</a>, and since \(A(x\otimes x)=2H\), the right-hand side is
 <span class="math">\[
-	Ah_b+\frac2m\,h_b=A\Big(h_b+\frac{x_b^2}m\Big).
+	AH+\frac2m\,H=A\Big(H+\frac{x\otimes x}m\Big).
 \]</span>
-By <a href="#eq-pyramid-operator">(24)</a>,
+By <a href="#eq-pyramid-operator">(23)</a>,
 <span class="math">\[
-	\widetilde A\Big(\frac{Ms^2x_b^2}{m^2}\Big)=\frac{2s(1-s)}{m^2}\,x_b^2+\frac{2s}m\,h_b=\frac2M\,\widetilde h_b.
+	\widetilde A\Big(\frac{Ms^2}{m^2}\,x\otimes x\Big)=\frac{2s(1-s)}{m^2}\,x\otimes x+\frac{2s}m\,H=\frac2M\,\widetilde H.
 \]</span>
-Hence, by <a href="bipyramid.html#eq-ricci">(10)</a> for \(\widetilde K\), the left-hand side is
+Hence, by <a href="bipyramid.html#eq-ricci">(9)</a> for \(\widetilde K\), the left-hand side is
 <span class="math">\[
-	\widetilde A\widetilde h_b+\frac2M\,\widetilde h_b=\widetilde A\Big(\widetilde h_b+\frac{Ms^2x_b^2}{m^2}\Big)=\widetilde A\Big(\frac{Ms}m\Big(h_b+\frac{x_b^2}m\Big)\Big)=A\Big(h_b+\frac{x_b^2}m\Big).\ \square
+	\widetilde A\widetilde H+\frac2M\,\widetilde H=\widetilde A\Big(\widetilde H+\frac{Ms^2}{m^2}\,x\otimes x\Big)=\widetilde A\Big(\frac{Ms}m\Big(H+\frac{x\otimes x}m\Big)\Big)=A\Big(H+\frac{x\otimes x}m\Big).\ \square
 \]</span></p>
 </details>
-<details class="proof" open><summary>Proof of <a href="index.html#theorem-pyramids">Theorem 3</a>.</summary>
-<p>By <a href="index.html#theorem-bipyramid">Theorem 2</a>, the right-hand side of <a href="#eq-excess">(25)</a> is positive for \(K=K_0\), \(b=e_1\) and some \(x\in\operatorname{int}K_0\). By <a href="#eq-excess">(25)</a> and induction, for each iterated pyramid over \(K_0\) the left-hand side of <a href="#eq-excess">(25)</a> is equal to the same positive number at the points over \(x\), for all values of the parameters \(s\). As \(s\to0\) in the last pyramid, \(\widetilde h_b\to0\) by <a href="#eq-pyramid-operator">(24)</a>, so
+<p></p>
+<p>Let \(K\) be as in <a href="index.html#eq-bipyramid">(4)</a>. By <a href="index.html#theorem-bipyramid">Theorem 2</a>, the value at \((e_1,e_1)\) of the right-hand side of <a href="#eq-excess">(24)</a> is positive for some \(x\in\operatorname{int}K\). By <a href="#eq-excess">(24)</a> and induction, for each iterated pyramid over \(K\) the value at \((e_1,e_1)\) of the left-hand side of <a href="#eq-excess">(24)</a> is equal to the same positive number at the points over \(x\), for all values of the parameters \(s\). As \(s\to0\) in the last pyramid, \(\widetilde H(e_1,e_1)\to0\) by <a href="#eq-pyramid-operator">(23)</a>, so
 <span class="math">\[
-	\frac{\Ric_{\widetilde H}(b,b)}{\widetilde h_b}\to\infty.\ \square
+	\frac{\Ric_{\widetilde H}(e_1,e_1)}{\widetilde H(e_1,e_1)}\to\infty.
 \]</span></p>
-</details>
 </body>
 </html>

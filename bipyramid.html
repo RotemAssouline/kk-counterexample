@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The bipyramid &ndash; The Klartag–Kolesnikov Ricci bound</title>
+<title>The counterexample &ndash; The Klartag–Kolesnikov Ricci bound</title>
 <link rel="stylesheet" href="assets/note.css">
 <link rel="stylesheet" href="assets/wiki.css">
 <script src="assets/site.js"></script>
@@ -14,128 +14,120 @@
 <script defer src="assets/fig-average.js"></script>
 </head>
 <body>
-<h1 id="bipyramid">The bipyramid</h1>
-<details class="sec" open><summary><h3 id="the-transported-metric">The metric as a function on the body</h3></summary>
-<p>Let \(K\subset\RR^d\) be a convex body with centroid zero, and let \(\psi\) and \(H\) be as in <a href="index.html#eq-potential">(1)</a> and <a href="index.html#eq-metric">(2)</a>. For \(x=\nabla\psi(y)\in\operatorname{int}K\) and \(b\in\RR^d\), let
-<span id="eq-tau"></span><span class="math">\[
-	\tau(x):=H(y),\qquad A:=\sum_{i,j}\tau_{ij}\,\partial_{x_i}\partial_{x_j}\qquad\text{and}\qquad h_b(x):=b\cdot\tau(x)b.\tag{9}
-\]</span></p>
-<div class="callout callout-lemma" id="lemma-ricci"><div class="callout-title">Lemma 8</div>
-<p>For every \(b\in\RR^d\),
+<h1 id="bipyramid">The counterexample</h1>
+<div class="callout callout-lemma" id="lemma-ricci"><div class="callout-title">Lemma 7</div>
+<p>Let \(K\subset\RR^d\) be a convex body with barycenter at the origin, and let \(\psi\) and \(H\) be as in <a href="index.html#eq-potential">(1)</a> and <a href="index.html#eq-metric">(2)</a>. Then, regarding \(H\) and \(\Ric_H\) as functions of \(x=\nabla\psi(y)\in\operatorname{int}K\),<sup class="fn"><a href="#fn-ricci" id="fnref-ricci">1</a></sup>
 <span id="eq-ricci"></span><span class="math">\[
-	Ah_b+h_b=4\Ric_H(b,b).\tag{10}
+	\sum_{i,j}H_{ij}\,\partial_{x_i}\partial_{x_j}H+H=4\Ric_H.\tag{9}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
-<p>Since \(\partial_{y_j}=\sum_i\tau_{ij}\partial_{x_i}\), we have \(\sum_i\partial_{x_i}\tau_{ij}=\partial_{y_j}\log\det H=-x_j\) by <a href="index.html#eq-potential">(1)</a>. Hence, in the variable \(y\),
+<p>Since \(\partial_{y_j}=\sum_iH_{ij}\partial_{x_i}\), we have \(\sum_i\partial_{x_i}H_{ij}=\partial_{y_j}\log\det H=-x_j\) by <a href="index.html#eq-potential">(1)</a>. Hence, in the variable \(y\),
 <span class="math">\[
-	A-x\cdot\nabla_x=\sum_{i,j}(H^{-1})_{ij}\,\partial_{y_i}\partial_{y_j}.
+	\sum_{i,j}H_{ij}\,\partial_{x_i}\partial_{x_j}-x\cdot\nabla_x=\sum_{i,j}(H^{-1})_{ij}\,\partial_{y_i}\partial_{y_j}.
 \]</span>
-We apply this to \(h_b=\partial_b^2\psi\). Differentiating \(\log\det H=\log|K|-\psi\) twice in the direction \(b\) gives
+Let \(b\in\RR^d\). We apply this to \(H(b,b)=\partial_b^2\psi\). Differentiating \(\log\det H=\log|K|-\psi\) twice in the direction \(b\) gives
 <span class="math">\[
-	\sum_{i,j}(H^{-1})_{ij}\,\partial_{y_i}\partial_{y_j}\partial_b^2\psi=\tr\big((H^{-1}\partial_bH)^2\big)-h_b,
+	\sum_{i,j}(H^{-1})_{ij}\,\partial_{y_i}\partial_{y_j}\partial_b^2\psi=\tr\big((H^{-1}\partial_bH)^2\big)-H(b,b),
 \]</span>
-and \(x\cdot\nabla_xh_b=D^3\psi(b,b,H^{-1}x)\). Therefore
+and \(x\cdot\nabla_xH(b,b)=D^3\psi(b,b,H^{-1}x)\). Therefore
 <span class="math">\[
-	Ah_b+h_b=\tr\big((H^{-1}\partial_bH)^2\big)+D^3\psi(b,b,H^{-1}x),
+	\sum_{i,j}H_{ij}\,\partial_{x_i}\partial_{x_j}H(b,b)+H(b,b)=\tr\big((H^{-1}\partial_bH)^2\big)+D^3\psi(b,b,H^{-1}x),
 \]</span>
-which equals \(4\Ric_H(b,b)\).<sup class="fn"><a href="#fn-ricci-tensor" id="fnref-ricci-tensor">1</a></sup> \(\square\)</p>
+which equals \(4\Ric_H(b,b)\) by the formula for the Ricci tensor of a Hessian metric. \(\square\)</p>
 </details>
-</details>
-<details class="sec" open><summary><h3 id="a-lower-bound">A lower bound for the metric</h3></summary>
-<p>From now on \(K=K_0\) is the bipyramid <a href="index.html#eq-bipyramid">(4)</a>, with the coordinates \(x=(t-1,u,v)\), and \(h:=h_{e_1}\).</p>
-<div class="callout callout-lemma" id="lemma-lower-bound"><div class="callout-title">Lemma 9</div>
+<p>From now on let \(K\) be as in <a href="index.html#eq-bipyramid">(4)</a>, with the coordinates \(x=(t-1,u,v)\), and regard \(H\) and \(\Ric_H\) as functions of \(x\) as in <a href="#lemma-ricci">Lemma 7</a>.</p>
+<div class="callout callout-lemma" id="lemma-lower-bound"><div class="callout-title">Lemma 8</div>
 <p>Suppose that, for some \(a&gt;0\),
 <span id="eq-assumption"></span><span class="math">\[
-	\Ric_H(e_1,e_1)\le\frac{1-2a}4\,H_{11}.\tag{11}
+	\Ric_H(e_1,e_1)\le\frac{1-2a}4\,H_{11}.\tag{10}
 \]</span>
-Then in \(\operatorname{int}K_0\),
+Then in \(\operatorname{int}K\),
 <span id="eq-lower-bound"></span><span class="math">\[
-	h\ge a\Big(\frac{3u}2-t^2\Big).\tag{12}
+	H_{11}\ge a\Big(\frac{3u}2-t^2\Big).\tag{11}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
-<p>By <a href="#eq-ricci">(10)</a> and <a href="#eq-assumption">(11)</a>, \(Ah\le-2ah\). Let \(F:=h+a(t^2-\frac{3u}2)\). Since \(At^2=2h\), we have \(AF\le0\). Let \(\delta&gt;0\) and \(F_\delta:=F-\delta|x|^2\). Then \(AF_\delta\le-2\delta\tr\tau\).</p>
-<p>By <a href="regularity.html#lemma-faces">Lemma 13</a>, \(\tau\) extends smoothly to the open edges and open facets, and there \(A\) contains only derivatives tangential to the edge or facet, with a positive definite coefficient matrix. Hence \(AF_\delta&lt;0\) in \(\operatorname{int}K_0\) and on each open edge and facet, so \(F_\delta\) has no minimum at any of these points. A minimizing sequence of \(F_\delta\) in \(\operatorname{int}K_0\) therefore accumulates only at vertices. Since \(h\ge0\), and \(t^2\ge\frac{3u}2\) at each of the five vertices, \(F_\delta\ge-\delta\max_{K_0}|x|^2\). The claim follows as \(\delta\to0\). \(\square\)</p>
+<p>Let \(A:=\sum_{i,j}H_{ij}\,\partial_{x_i}\partial_{x_j}\). By <a href="#eq-ricci">(9)</a> and <a href="#eq-assumption">(10)</a>, \(AH_{11}\le-2aH_{11}\). Let \(F:=H_{11}+a(t^2-\frac{3u}2)\). Since \(At^2=2H_{11}\), we have \(AF\le0\). Let \(\delta&gt;0\) and \(F_\delta:=F-\delta|x|^2\). Then \(AF_\delta\le-2\delta\tr H\).</p>
+<p>By <a href="regularity.html#lemma-faces">Lemma 12</a>, \(H\) extends smoothly to the open edges and open facets, and there \(A\) contains only derivatives tangential to the edge or facet, with a positive definite coefficient matrix. Hence \(AF_\delta&lt;0\) in \(\operatorname{int}K\) and on each open edge and facet, so \(F_\delta\) has no minimum at any of these points. A minimizing sequence of \(F_\delta\) in \(\operatorname{int}K\) therefore accumulates only at vertices. Since \(H_{11}\ge0\), and \(t^2\ge\frac{3u}2\) at each of the five vertices, \(F_\delta\ge-\delta\max_K|x|^2\). The claim follows as \(\delta\to0\). \(\square\)</p>
 </details>
-</details>
-<details class="sec" open><summary><h3 id="averages-on-sections">Averages on sections</h3></summary>
-<p>For \(0&lt;t&lt;1\), the section \(\{x_1=t-1\}\) of \(K_0\) consists of the points \((t-1,tz)\) with \(|z_1|+|z_2|\le1\). We denote by \(\EE\) the average over this set of \(z=(z_1,z_2)\), and let
+<p>For \(0&lt;t&lt;1\), the section \(\{x_1=t-1\}\) of \(K\) consists of the points \((t-1,tz)\) with \(|z_1|+|z_2|\le1\). We denote by \(\EE\) the average over this set of \(z=(z_1,z_2)\), and let
 <span id="eq-r"></span><span class="math">\[
-	r(t,z):=\frac{h(t-1,tz)}t.\tag{13}
+	r(t,z):=\frac{H_{11}(t-1,tz)}t.\tag{12}
 \]</span></p>
-<div class="callout callout-lemma" id="lemma-average"><div class="callout-title">Lemma 10</div>
+<div class="callout callout-lemma" id="lemma-average"><div class="callout-title">Lemma 9</div>
 <p>For \(0&lt;t&lt;1\),
 <span id="eq-average"></span><span class="math">\[
-	\EE r=\frac13-\frac t4.\tag{14}
+	\EE r=\frac13-\frac t4.\tag{13}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
 <p>Let \(\vphi\) be a bounded smooth function on \(\RR\) with bounded derivative. Integration by parts against \(e^{-\psi(y)}dy\) gives
 <span class="math">\[
-	\int_{\RR^3}\vphi'(\partial_1\psi)\,H_{11}\,e^{-\psi}dy=\int_{\RR^3}\vphi(\partial_1\psi)\,\partial_1\psi\,e^{-\psi}dy,\qquad\text{that is,}\qquad\int_{K_0}h\,\vphi'(x_1)\,dx=\int_{K_0}x_1\vphi(x_1)\,dx.
+	\int_{\RR^3}\vphi'(\partial_1\psi)\,\partial_1^2\psi\,e^{-\psi}dy=\int_{\RR^3}\vphi(\partial_1\psi)\,\partial_1\psi\,e^{-\psi}dy,
 \]</span>
-Let \(\vphi\) approach the indicator function of \((-\infty,t-1]\). The function \(h\) is continuous in \(\operatorname{int}K_0\), and it is bounded by <a href="background.html#eq-hessian-bound">(7)</a>. For \(s\le1\), the section \(\{x_1=s-1\}\) has area \(2s^2\). Hence
+that is,
+<span class="math">\[
+	\int_KH_{11}\,\vphi'(x_1)\,dx=\int_Kx_1\vphi(x_1)\,dx.
+\]</span>
+Let \(\vphi\) approach the indicator function of \((-\infty,t-1]\). The function \(H_{11}\) is continuous in \(\operatorname{int}K\), and it is bounded by <a href="background.html#eq-hessian-bound">(7)</a>. For \(s\le1\), the section \(\{x_1=s-1\}\) has area \(2s^2\). Hence
 <span class="math">\[
 	2t^2\cdot t\,\EE r=\int_0^t(1-s)\,2s^2\,ds=\frac{2t^3}3-\frac{t^4}2.\ \square
 \]</span></p>
 </details>
-<div class="callout callout-lemma" id="lemma-inverse-average"><div class="callout-title">Lemma 11</div>
-<p>Suppose that <a href="#eq-assumption">(11)</a> holds for some \(a&gt;\frac29\). Then there are \(\eta&gt;0\) and \(t_1&gt;0\) such that, for \(0&lt;t&lt;t_1\),
+<div class="callout callout-lemma" id="lemma-inverse-average"><div class="callout-title">Lemma 10</div>
+<p>Suppose that <a href="#eq-assumption">(10)</a> holds for some \(a&gt;\frac29\). Then there are \(\eta&gt;0\) and \(t_1&gt;0\) such that, for \(0&lt;t&lt;t_1\),
 <span id="eq-inverse-average"></span><span class="math">\[
-	\EE\frac1r\ge3+\eta.\tag{15}
+	\EE\frac1r\ge3+\eta.\tag{14}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
-<p>By <a href="#eq-lower-bound">(12)</a>, \(r\ge a(\frac{3z_1}2-t)\). Since \(\frac{3a}2&gt;\frac13\), there are \(\eps&gt;0\), \(t_1&gt;0\) and a neighborhood of \(z=(1,0)\) on which \(r\ge\frac13+\eps\) for all \(t&lt;t_1\). There \((1-3r)^2/r\) is bounded from below by a positive constant. By <a href="#eq-average">(14)</a>,
+<p>By <a href="#eq-lower-bound">(11)</a>, \(r\ge a(\frac{3z_1}2-t)\). Since \(\frac{3a}2&gt;\frac13\), there are \(\eps&gt;0\), \(t_1&gt;0\) and a neighborhood of \(z=(1,0)\) on which \(r\ge\frac13+\eps\) for all \(t&lt;t_1\). There \((1-3r)^2/r\) is bounded from below by a positive constant. By <a href="#eq-average">(13)</a>,
 <span class="math">\[
 	\EE\frac1r=6-9\,\EE r+\EE\frac{(1-3r)^2}r=3+\frac{9t}4+\EE\frac{(1-3r)^2}r.\ \square
 \]</span></p>
 </details>
-<details class="fig" id="fig-average" open><summary><b>Figure 3</b> The section as \(t\to0\), under the assumption \(\Ric_H(e_1,e_1)\le\rho H_{11}\) with \(\rho=\frac{1-2a}4\). By <a href="#eq-lower-bound">(12)</a>, \(r\ge\frac{3a}2z_1\), and by <a href="#eq-average">(14)</a>, \(\EE r=\frac13\). Among the functions with these two properties, \(\max(\frac{3a}2z_1,c)\) has the smallest \(\EE\frac1r\), by the convexity of \(r\mapsto\frac1r\); this minimum exceeds \(3\) if and only if \(\rho&lt;\frac5{36}\).</summary>
+<details class="fig" id="fig-average" open><summary><b>Figure 3</b> The section as \(t\to0\), under the assumption \(\Ric_H(e_1,e_1)\le\rho H_{11}\) with \(\rho=\frac{1-2a}4\). By <a href="#eq-lower-bound">(11)</a>, \(r\ge\frac{3a}2z_1\), and by <a href="#eq-average">(13)</a>, \(\EE r=\frac13\). Among the functions with these two properties, \(\max(\frac{3a}2z_1,c)\) has the smallest \(\EE\frac1r\), by the convexity of \(r\mapsto\frac1r\); this minimum exceeds \(3\) if and only if \(\rho&lt;\frac5{36}\).</summary>
 <div class="figure interactive" id="applet-average"></div>
 </details>
-</details>
-<details class="sec" open><summary><h3 id="the-contradiction">The contradiction</h3></summary>
 <p>Let \(\psi^*\) be the Legendre transform of \(\psi\), and let
 <span id="eq-Y"></span><span class="math">\[
-	Y:=\nabla\psi^*=(\nabla\psi)^{-1}:\operatorname{int}K_0\to\RR^3.\tag{16}
+	Y:=\nabla\psi^*=(\nabla\psi)^{-1}:\operatorname{int}K\to\RR^3.\tag{15}
 \]</span></p>
-<div class="callout callout-lemma" id="lemma-finite"><div class="callout-title">Lemma 12</div>
+<div class="callout callout-lemma" id="lemma-finite"><div class="callout-title">Lemma 11</div>
 <p>For \(0\le\beta&lt;1\),
 <span id="eq-finite"></span><span class="math">\[
-	\int_{K_0}e^{-\beta Y_1(x)}\,dx&lt;\infty\qquad\text{and}\qquad\int_{K_0}|Y(x)|\,dx&lt;\infty.\tag{17}
+	\int_Ke^{-\beta Y_1(x)}\,dx&lt;\infty\qquad\text{and}\qquad\int_K|Y(x)|\,dx&lt;\infty.\tag{16}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
 <p>By the change of variables \(x=\nabla\psi(y)\) and <a href="index.html#eq-potential">(1)</a>, the two integrals equal
 <span class="math">\[
-	|K_0|\int_{\RR^3}e^{-\psi(y)-\beta y_1}\,dy\qquad\text{and}\qquad|K_0|\int_{\RR^3}|y|\,e^{-\psi(y)}\,dy.
+	|K|\int_{\RR^3}e^{-\psi(y)-\beta y_1}\,dy\qquad\text{and}\qquad|K|\int_{\RR^3}|y|\,e^{-\psi(y)}\,dy.
 \]</span>
-Since \(-\beta e_1\in\operatorname{int}K_0=\nabla\psi(\RR^3)\), the strictly convex function \(\psi(y)+\beta y_1\) has a minimum, so it grows at least linearly at infinity. \(\square\)</p>
+Since \(-\beta e_1\in\operatorname{int}K=\nabla\psi(\RR^3)\), the strictly convex function \(\psi(y)+\beta y_1\) has a minimum, so it grows at least linearly at infinity. \(\square\)</p>
 </details>
 <details class="proof" open><summary>Proof of <a href="index.html#theorem-bipyramid">Theorem 2</a>.</summary>
-<p>Suppose that the supremum is less than \(\frac5{36}\). Then <a href="#eq-assumption">(11)</a> holds for some \(a&gt;\frac29\), and <a href="#eq-inverse-average">(15)</a> holds for \(0&lt;t&lt;t_1\). Let
+<p>Suppose that the supremum is less than \(\frac5{36}\). Then <a href="#eq-assumption">(10)</a> holds for some \(a&gt;\frac29\), and <a href="#eq-inverse-average">(14)</a> holds for \(0&lt;t&lt;t_1\). Let
 <span class="math">\[
 	g(t,z):=Y(t-1,tz)\cdot(1,z).
 \]</span>
-Since \(DY=\tau^{-1}\), the Cauchy–Schwarz inequality gives
+Since \(DY=H^{-1}\), the Cauchy–Schwarz inequality gives
 <span class="math">\[
-	\partial_tg=(1,z)\cdot\tau^{-1}(1,z)\ge\frac{\big((1,z)\cdot e_1\big)^2}{e_1\cdot\tau e_1}=\frac1h=\frac1{t\,r}.
+	\partial_tg=(1,z)\cdot H^{-1}(1,z)\ge\frac{\big((1,z)\cdot e_1\big)^2}{H_{11}}=\frac1{t\,r}.
 \]</span>
-By <a href="#eq-finite">(17)</a>, there is \(t_0&lt;t_1\) with \(\EE|g(t_0,z)|&lt;\infty\). Integrating from \(t\) to \(t_0\) and using <a href="#eq-inverse-average">(15)</a>, we obtain a constant \(C\) such that
+By <a href="#eq-finite">(16)</a>, there is \(t_0&lt;t_1\) with \(\EE|g(t_0,z)|&lt;\infty\). Integrating from \(t\) to \(t_0\) and using <a href="#eq-inverse-average">(14)</a>, we obtain a constant \(C\) such that
 <span id="eq-g-bound"></span><span class="math">\[
-	\EE g(t,z)\le(3+\eta)\log t+C,\qquad0&lt;t&lt;t_0.\tag{18}
+	\EE g(t,z)\le(3+\eta)\log t+C,\qquad0&lt;t&lt;t_0.\tag{17}
 \]</span>
-By the uniqueness of \(\psi\), the function \(\psi^*\) is even in \((u,v)\). It is also convex, so \(Y(t-1,tz)\cdot(0,z)\ge0\), and hence \(Y_1(t-1,tz)\le g(t,z)\). Let \(\frac3{3+\eta}&lt;\beta&lt;1\). By Jensen's inequality and <a href="#eq-g-bound">(18)</a>,
+By the uniqueness of \(\psi\), the function \(\psi^*\) is even in \((u,v)\). It is also convex, so \(Y(t-1,tz)\cdot(0,z)\ge0\), and hence \(Y_1(t-1,tz)\le g(t,z)\). Let \(\frac3{3+\eta}&lt;\beta&lt;1\). By Jensen's inequality and <a href="#eq-g-bound">(17)</a>,
 <span class="math">\[
-	\int_{K_0}e^{-\beta Y_1}dx\ge\int_0^{t_0}2t^2e^{-\beta\,\EE Y_1(t-1,tz)}\,dt\ge2e^{-\beta C}\int_0^{t_0}t^{2-\beta(3+\eta)}\,dt=\infty,
+	\int_Ke^{-\beta Y_1}dx\ge\int_0^{t_0}2t^2e^{-\beta\,\EE Y_1(t-1,tz)}\,dt\ge2e^{-\beta C}\int_0^{t_0}t^{2-\beta(3+\eta)}\,dt=\infty,
 \]</span>
-since \(2-\beta(3+\eta)&lt;-1\). This contradicts <a href="#eq-finite">(17)</a>. \(\square\)</p>
-</details>
+since \(2-\beta(3+\eta)&lt;-1\). This contradicts <a href="#eq-finite">(16)</a>. \(\square\)</p>
 </details>
 <section class="footnotes"><ol>
-<li id="fn-ricci-tensor">B. Klartag and A. V. Kolesnikov, <i>Extremal Kähler–Einstein metric for two-dimensional convex bodies</i>, J. Geom. Anal. (2018), <a href="https://doi.org/10.1007/s12220-018-0077-4">doi:10.1007/s12220-018-0077-4</a>, <a href="https://arxiv.org/abs/1710.04618v1">arXiv:1710.04618v1</a>, formula (4) in Section 2. <a href="#fnref-ricci-tensor" class="fnback">↩</a></li>
+<li id="fn-ricci">In the variable \(y\), this is a combination of two formulas in B. Klartag and A. V. Kolesnikov, <i>Remarks on curvature in the transportation metric</i>, Anal. Math. 43 (2017), no. 1, 67–88, <a href="https://arxiv.org/abs/1604.04165v3">arXiv:1604.04165v3</a>, Section 2: formula (2.3) in Lemma 2.2, which is attributed there to Kolesnikov, and formula (4) for the Ricci tensor. <a href="#fnref-ricci" class="fnback">↩</a></li>
 </ol></section>
 </body>
 </html>

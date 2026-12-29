@@ -15,22 +15,24 @@
 </head>
 <body>
 <h1 id="background">Background</h1>
-<details class="sec" open><summary><h3 id="moment-measures">Moment measures</h3></summary>
-<p>Let \(\psi:\RR^d\to\RR\cup\{+\infty\}\) be a convex function with \(0&lt;\int e^{-\psi}&lt;\infty\). Its moment measure is the push-forward of the measure \(e^{-\psi(y)}dy\) under \(\nabla\psi\).<sup class="fn"><a href="#fn-moment-measure" id="fnref-moment-measure">1</a></sup></p>
-<div class="callout callout-theorem" id="theorem-moment-measures"><div class="callout-title">Theorem 4 (Cordero-Erausquin–Klartag)</div>
+<p>Let \(\psi:\RR^d\to\RR\cup\{+\infty\}\) be a convex function with \(0&lt;\int e^{-\psi}&lt;\infty\). Its <i>moment measure</i> is the push-forward of the measure \(e^{-\psi(y)}dy\) under \(\nabla\psi\).<sup class="fn"><a href="#fn-moment-measure" id="fnref-moment-measure">1</a></sup></p>
+<div class="callout callout-theorem" id="theorem-moment-measures"><div class="callout-title">Theorem 3 (Cordero-Erausquin–Klartag)</div>
 <p>Let \(\mu\) be a finite nonzero Borel measure on \(\RR^d\) with barycenter zero that is not supported in a proper linear subspace. Then \(\mu\) is the moment measure of an essentially-continuous convex function, which is unique up to translation.<sup class="fn"><a href="#fn-moment-theorem" id="fnref-moment-theorem">2</a></sup></p>
 </div>
-<p>By the change of variables \(x=\nabla\psi(y)\), the function \(\psi\) of <a href="index.html#eq-potential">(1)</a> has the uniform probability measure on \(K\) as its moment measure. The case of a smooth positive density on a convex body is due to Wang and Zhu, Donaldson, and Berman and Berndtsson.<sup class="fn"><a href="#fn-history" id="fnref-history">3</a></sup></p>
+<p>The case of a smooth positive density on a convex body is due to Wang and Zhu, Donaldson, and Berman and Berndtsson.<sup class="fn"><a href="#fn-history" id="fnref-history">3</a></sup></p>
 <details class="fig" id="fig-moment-map" open><summary><b>Figure 2</b> The map \(\nabla\psi\) for a triangle and for a square. Drag the point \(y\) on the left, or its image \(\nabla\psi(y)\) on the right. The curves on the right are the images of the grid lines, and the shaded sets are a ball of the metric \(H(y)\) around \(y\) and its image under the differential of \(\nabla\psi\).</summary>
 <div class="figure interactive" id="applet-moment-map"></div>
 </details>
-</details>
-<details class="sec" open><summary><h3 id="the-metric">The metric</h3></summary>
-<p>Let \(\psi\) and \(H\) be as in <a href="index.html#eq-potential">(1)</a> and <a href="index.html#eq-metric">(2)</a>, and consider on \(\CC^d\) the Kähler form \(\omega:=i\partial\bar\partial\,\psi(\operatorname{Re}\zeta)\). Since \(\partial_{\zeta_i}\partial_{\bar\zeta_j}\psi(\operatorname{Re}\zeta)=\frac14H_{ij}(\operatorname{Re}\zeta)\), equation <a href="index.html#eq-potential">(1)</a> gives
-<span id="eq-kahler-einstein"></span><span class="math">\[
-	\Ric\omega=-i\partial\bar\partial\log\det H(\operatorname{Re}\zeta)=\omega,\tag{6}
+<p>The function \(\psi\) defined in <a href="index.html#eq-potential">(1)</a> has the uniform probability measure on the convex body \(K\) as its moment measure. Let \(\psi\) be as in <a href="index.html#eq-potential">(1)</a>, let \(H(y):=D^2\psi(y)\), and consider the Kähler form 
+<span class="math">\[
+	\omega:=i\partial\bar\partial\,(\psi \circ\operatorname{Re})
 \]</span>
-so \(\omega\) is Kähler–Einstein. Its restriction to \(\RR^d\) is a multiple of \(H\). If \(K\) is a polytope whose facets lie in the planes \(\{n\cdot x=1\}\) with primitive integral vectors \(n\), then \(\omega\) descends to \((\CC^*)^d\) and extends to a Kähler–Einstein metric on a toric Fano variety, which may be singular.<sup class="fn"><a href="#fn-toric" id="fnref-toric">4</a></sup> This is used in <a href="regularity.html#lemma-faces">Lemma 13</a>.</p>
+ on \(\CC^d\). Since \(\partial_{\zeta_i}\partial_{\bar\zeta_j}(\psi\circ \operatorname{Re})=\frac14H_{ij} \circ\operatorname{Re}\), equation <a href="index.html#eq-potential">(1)</a> gives
+<span id="eq-kahler-einstein"></span><span class="math">\[
+	\Ric\omega=-i\partial\bar\partial\log\det H\circ \operatorname{Re}=\omega,\tag{6}
+\]</span>
+so \(\omega\) is Kähler–Einstein, and its restriction to \(\RR^d\) is a multiple of \(H\). </p>
+<p>If \(K\) is a polytope then \(\omega\) descends to \((\CC^*)^d\) and extends to a Kähler–Einstein metric on a toric Fano variety, which may be singular.<sup class="fn"><a href="#fn-toric" id="fnref-toric">4</a></sup> This is used in <a href="regularity.html#lemma-faces">Lemma 12</a>.</p>
 <p>Klartag proved that the measure \(e^{-\psi(y)}dy\) on the Riemannian manifold \((\RR^d,H)\) has Bakry–Émery–Ricci tensor at least \(\frac12H\), that linear functions of \(\nabla\psi\) are eigenfunctions of its Laplacian, and that<sup class="fn"><a href="#fn-bakry-emery" id="fnref-bakry-emery">5</a></sup>
 <span id="eq-hessian-bound"></span><span class="math">\[
 	\tr H\le2\max_{x\in K}|x|^2.\tag{7}
@@ -40,32 +42,27 @@ The lower bound on the Bakry–Émery–Ricci tensor also follows from the formu
 	\Ric_H+\tfrac12\nabla^2_H\psi=\tfrac14\,\tr\big(H^{-1}(\partial_iH)H^{-1}(\partial_jH)\big)_{i,j}+\tfrac12H,
 \]</span>
 where \(\nabla^2_H\) is the Hessian with respect to the metric \(H\).</p>
-</details>
-<details class="sec" open><summary><h3 id="the-ricci-tensor">Examples</h3></summary>
-<div class="callout callout-proposition" id="proposition-simplex"><div class="callout-title">Proposition 5 (Simplices)</div>
-<p>Let \(K\subset\RR^d\) be a simplex with vertices \(v_0,\dots,v_d\) and centroid zero. Then, for some \(c\in\RR\),
+<div class="callout callout-proposition" id="proposition-simplex"><div class="callout-title">Proposition 4 (Simplices)</div>
+<p>Let \(K\subset\RR^d\) be a simplex with vertices \(v_0,\dots,v_d\) and barycenter at the origin. Then, for some \(c\in\RR\),
 <span id="eq-simplex-potential"></span><span class="math">\[
 	\psi(y)=(d+1)\log\sum_{i=0}^de^{y\cdot v_i/(d+1)}+c\qquad\text{and}\qquad\Ric_H=\frac{d-1}{4(d+1)}\,H.\tag{8}
 \]</span></p>
 </div>
 <details class="proof"><summary>Proof.</summary>
-<p>Let \(\psi\) be the function in <a href="#eq-simplex-potential">(8)</a>, and let \(\lambda_i(y):=e^{y\cdot v_i/(d+1)}/\sum_je^{y\cdot v_j/(d+1)}\). Then \(\nabla\psi=\sum_i\lambda_iv_i\), so \(\nabla\psi(\RR^d)=\operatorname{int}K\) and \(\nabla\psi(0)=0\). For \(b\in\RR^d\),
+<p>Let \(\psi\) be the function in <a href="#eq-simplex-potential">(8)</a>, and let \(\lambda_i(y):=e^{y\cdot v_i/(d+1)}/\sum_je^{y\cdot v_j/(d+1)}\). Then \(\nabla\psi=\sum_i\lambda_iv_i\), so \(\nabla\psi(\RR^d)=\operatorname{int}K\) and \(\nabla\psi(0)=0\). Since \(\nabla\lambda_i=\frac{\lambda_i}{d+1}(v_i-\nabla\psi)\),
 <span class="math">\[
-	\partial_b\lambda_i=\frac{\lambda_i\,b\cdot(v_i-\nabla\psi)}{d+1}\qquad\text{and}\qquad H(b,b)=\frac1{d+1}\sum_i\lambda_i\big(b\cdot(v_i-\nabla\psi)\big)^2=4(d+1)\sum_i\big(\partial_b\sqrt{\lambda_i}\big)^2.
+	H=\frac1{d+1}\sum_i\lambda_i\,(v_i-\nabla\psi)\otimes(v_i-\nabla\psi)=4(d+1)\sum_i\nabla\sqrt{\lambda_i}\otimes\nabla\sqrt{\lambda_i}.
 \]</span>
-By the Cauchy–Binet formula, \(\det H\) is a constant multiple of \(\prod_i\lambda_i\), which equals \(e^{c-\psi}\) since \(\sum_iv_i=0\). Hence <a href="index.html#eq-potential">(1)</a> holds for a suitable \(c\). By the formula for \(H(b,b)\), the map \(y\mapsto2\sqrt{d+1}\,(\sqrt{\lambda_0},\dots,\sqrt{\lambda_d})\) is an isometry from \((\RR^d,H)\) onto an open subset of the \(d\)-dimensional sphere of radius \(2\sqrt{d+1}\), whose Ricci tensor is \(\frac{d-1}{4(d+1)}\) times its metric. \(\square\)</p>
+By the Cauchy–Binet formula, \(\det H\) is a constant multiple of \(\prod_i\lambda_i\), which equals \(e^{c-\psi}\) since \(\sum_iv_i=0\). Hence <a href="index.html#eq-potential">(1)</a> holds for a suitable \(c\). By the formula for \(H\), the map \(y\mapsto2\sqrt{d+1}\,(\sqrt{\lambda_0},\dots,\sqrt{\lambda_d})\) is an isometry from \((\RR^d,H)\) onto an open subset of the \(d\)-dimensional sphere of radius \(2\sqrt{d+1}\), whose Ricci tensor is \(\frac{d-1}{4(d+1)}\) times its metric. \(\square\)</p>
 </details>
 <p>The formula for \(\psi\) and the isometry with a part of a sphere are in the paper of Klartag and Kolesnikov, together with the next two examples.<sup class="fn"><a href="#fn-examples" id="fnref-examples">7</a></sup></p>
-<div class="callout callout-example" id="example-cube"><div class="callout-title">Example 6 (Cubes)</div>
+<div class="callout callout-example" id="example-cube"><div class="callout-title">Example 5 (Cubes)</div>
 <p>If \(K=[-1,1]^d\), then \(\psi(y)=c+2\sum_i\log\cosh(y_i/2)\) for some \(c\in\RR\). The metric \(H\) is a product of one-dimensional metrics, so \(\Ric_H=0\).</p>
 </div>
-<div class="callout callout-example" id="example-ball"><div class="callout-title">Example 7 (Balls)</div>
+<div class="callout callout-example" id="example-ball"><div class="callout-title">Example 6 (Balls)</div>
 <p>If \(K\) is a ball and \(d\ge2\), then \(\Ric_H\) is not bounded from below by a multiple of \(H\).</p>
 </div>
-</details>
-<details class="sec" open><summary><h3 id="the-upper-bound">The upper bound</h3></summary>
-<p>Klartag and Kolesnikov conjectured that simplices maximize the Ricci curvature, see <a href="index.html#conjecture-kk">Conjecture 1</a>. They name the Kannan–Lovász–Simonovits conjecture and the slicing problem as motivation for the study of <a href="index.html#eq-potential">(1)</a>.<sup class="fn"><a href="#fn-motivation" id="fnref-motivation">8</a></sup> For \(d=2\) they proved the conjecture, in the form that the sectional curvature is at most \(\frac1{12}\), by applying the maximum principle to a differential identity for the curvature.<sup class="fn"><a href="#fn-planar-proof" id="fnref-planar-proof">9</a></sup></p>
-</details>
+<p>Klartag and Kolesnikov name the Kannan–Lovász–Simonovits conjecture and the slicing problem as motivation for the study of <a href="index.html#eq-potential">(1)</a> and of <a href="index.html#conjecture-kk">Conjecture 1</a>.<sup class="fn"><a href="#fn-motivation" id="fnref-motivation">8</a></sup> Their proof of the case \(d=2\) proceeded by applying the maximum principle to a differential identity for the curvature.<sup class="fn"><a href="#fn-planar-proof" id="fnref-planar-proof">9</a></sup></p>
 <section class="footnotes"><ol>
 <li id="fn-moment-measure">D. Cordero-Erausquin and B. Klartag, <i>Moment measures</i>, <a href="https://arxiv.org/abs/1304.0630v1">arXiv:1304.0630v1</a> (2013), Definition 1. <a href="#fnref-moment-measure" class="fnback">↩</a></li>
 <li id="fn-moment-theorem">D. Cordero-Erausquin and B. Klartag, <i>Moment measures</i>, <a href="https://arxiv.org/abs/1304.0630v1">arXiv:1304.0630v1</a> (2013), Theorem 2. A convex function is essentially-continuous if it is lower semi-continuous and its points of discontinuity have \((d-1)\)-dimensional Hausdorff measure zero (Definition 2). <a href="#fnref-moment-theorem" class="fnback">↩</a></li>

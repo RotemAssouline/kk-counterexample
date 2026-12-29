@@ -1,12 +1,12 @@
-/* The bipyramid K_0 of index.html, rotated by dragging, with the section x_1 = t-1. */
+/* The body K of index.html, rotated by dragging, with the section x_1 = t-1. */
 (function () {
   'use strict';
   const root = document.getElementById('applet-bipyramid');
   if (!root) return;
   const { el, path, drag } = window.applet;
-  root.innerHTML = '<div class="applet"><svg viewBox="0 0 640 430" role="img" aria-label="The bipyramid and its section" style="touch-action:pan-y;cursor:grab"></svg>' +
+  root.innerHTML = '<div class="applet"><svg viewBox="0 0 640 430" role="img" aria-label="The body K and its section" style="touch-action:pan-y;cursor:grab"></svg>' +
     '<div class="bar"><label><span><i>t</i> = <output class="t"></output></span><input type="range" min="0.02" max="1.48" step="0.01" value="0.55" aria-label="t"></label><button type="button">Reset the view</button></div>' +
-    '<div>Area of the section: <output class="area"></output>. Average of <i>h/t</i> over the section: <output class="avg"></output>.</div></div>';
+    '<div>Area of the section: <output class="area"></output>. Average of <i>H</i><sub>11</sub>/<i>t</i> over the section: <output class="avg"></output>.</div></div>';
   const svg = root.querySelector('svg'), slider = root.querySelector('input'), out = (c) => root.querySelector('output.' + c);
   const V = [[-1, 0, 0], [.5, 1.5, 0], [.5, -1.5, 0], [0, 0, 1], [0, 0, -1]];
   const NAMES = ['(−1, 0, 0)', '(½, 3⁄2, 0)', '(½, −3⁄2, 0)', '(0, 0, 1)', '(0, 0, −1)'];

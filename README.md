@@ -16,8 +16,8 @@ Read it at <https://rotemassouline.github.io/kk-counterexample/>, or open `index
 | `assets/fig-*.js`, `assets/applet.js` | the interactive figures |
 | `scripts/number.py` | numbering of statements, equations, figures and footnotes; run it after an edit |
 
-The browser editor of the template is not in this repository yet. To add it, copy `edit.py`, `edit.bat`, `editor/` and
-`style/STYLE.md` from the template folder into this one.
+To edit the pages in the browser, double-click `edit.bat`, or run `py edit.py` (`python3 edit.py` on Mac and Linux), and click
+**Edit**. The editor itself is in `editor/`.
 
 ## License
 

@@ -6,8 +6,8 @@ window.SITE = {
   "pages": [
     {"file": "index.html", "title": "The conjecture and the counterexample"},
     {"file": "background.html", "title": "Background"},
-    {"file": "bipyramid.html", "title": "The bipyramid"},
+    {"file": "bipyramid.html", "title": "The counterexample"},
     {"file": "regularity.html", "title": "Regularity at the edges and facets"},
-    {"file": "pyramids.html", "title": "Pyramids"}
+    {"file": "pyramids.html", "title": "Higher dimensions"}
   ]
 };
